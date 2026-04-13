@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GREENSHOP</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="header__logo">
+        <img src="./assets/svg/Logo.svg" alt="Logo" />
+      </div>
+      <nav class="header__nav">
+        <a href="#" class="active">Home</a>
+        <a href="./shop.html">Shop</a>
+        <a href="#">Plant Care</a>
+        <a href="./blogs.html">Blogs</a>
+      </nav>
+      <div class="header__actions">
+        <span class="header__icon">
+          <img src="./assets/svg/sourche.svg" alt="Search" />
+        </span>
+        <a href="./cart.html" class="header__icon header__cart cart-link">
+          <img src="./assets/svg/cart.svg" alt="Cart" />
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+        <button class="header__login-btn">📲 Login</button>
+
+        <dialog class="auth-dialog">
+          <button class="auth-dialog__close-btn">X</button>
+
+          <div class="auth-dialog__tabs">
+            <h2 class="auth-dialog__tab auth-dialog__tab--active">Login</h2>
+            <h2 class="auth-dialog__tab">Register</h2>
+          </div>
+
+          <!-- Login section -->
+          <div class="auth-dialog__section auth-dialog__section--login">
+            <p class="auth-dialog__text">
+              Enter your username and password to login.
+            </p>
+            <input
+              class="auth-dialog__input"
+              type="email"
+              placeholder="Email"
+            />
+            <input
+              class="auth-dialog__input"
+              type="password"
+              placeholder="Password"
+            />
+            <h4 class="auth-dialog__forgot">Forgot Password?</h4>
+            <button class="auth-dialog__btn auth-dialog__btn--submit">
+              Login
+            </button>
+
+            <h6 class="auth-dialog__divider">Or login with</h6>
+            <button class="auth-dialog__btn auth-dialog__btn--social">
+              <span class="auth-dialog__icon auth-dialog__icon--google">G</span>
+              Google
+            </button>
+            <button class="auth-dialog__btn auth-dialog__btn--social">
+              <span class="auth-dialog__icon auth-dialog__icon--facebook"
+                >F</span
+              >
+              Facebook
+            </button>
+          </div>
+
+          <!-- Register section -->
+          <div class="auth-dialog__section auth-dialog__section--register">
+            <p class="auth-dialog__text">
+              Enter your email and password to register.
+            </p>
+            <input
+              class="auth-dialog__input"
+              type="text"
+              placeholder="Username"
+              name="username"
+            />
+            <input
+              class="auth-dialog__input"
+              type="email"
+              placeholder="Email"
+            />
+            <input
+              class="auth-dialog__input"
+              type="password"
+              placeholder="Password"
+            />
+            <input
+              class="auth-dialog__input"
+              type="password"
+              placeholder="Confirm Password"
+            />
+            <button class="auth-dialog__btn auth-dialog__btn--submit">
+              Register
+            </button>
+
+            <h6 class="auth-dialog__divider">Or register with</h6>
+            <button class="auth-dialog__btn auth-dialog__btn--social">
+              <span class="auth-dialog__icon auth-dialog__icon--google">G</span>
+              Google
+            </button>
+            <button class="auth-dialog__btn auth-dialog__btn--social">
+              <span class="auth-dialog__icon auth-dialog__icon--facebook"
+                >F</span
+              >
+              Facebook
+            </button>
+          </div>
+        </dialog>
+      </div>
+    </header>
+    <main>
+      <section class="hero-slider">
+        <div class="slider-container">
+          <div class="slide-content">
+            <h3>Welcome to GREENSHOP</h3>
+            <h1>
+              Let’s Make A <br />
+              Better <span style="color: green">Planet</span>
+            </h1>
+            <p>
+              We are an online plant shop offering a wide range of cheap and
+              trendy plants. Use our plants to create an unique Urban Jungle.
+              Order your favorite plants!
+            </p>
+            <button class="hero__btn"><a href="./shop.html">Shop Now</a></button>
+          </div>
+          <div class="slide active">
+            <img src="./assets/png/bigflower.png" alt="Slide 1" />
+          </div>
+        </div>
+      </section>
+      <div class="main-layout">
+        <aside class="sidebar">
+          <h3 class="sidebar__title">Categories</h3>
+          <nav>
+            <ul id="categoriesList"></ul>
+          </nav>
+
+          <hr />
+
+          <h3>price range</h3>
+          <div class="price-slider">
+            <input type="range" id="rangeMin" min="0" max="2000" value="0" />
+            <input type="range" id="rangeMax" min="0" max="2000" value="2000" />
+          </div>
+          <div class="price-values">
+            <span id="priceMinLabel">0 ₴</span>
+            <span id="priceMaxLabel">2000 ₴</span>
+          </div>
+          <button id="filterBtn">Filter</button>
+
+          <hr />
+          <h3 class="sidebar__title">Size</h3>
+          <ul class="sidebar__list">
+            <li>Small</li>
+            <li>Medium</li>
+            <li>Large</li>
+          </ul>
+          <div class="promo">
+            <h4>Super Sale</h4>
+            <p>UP TO 75% OFF</p>
+            <img src="./assets/png/Super Sale Banner.png" alt="Promo" />
+          </div>
+        </aside>
+        <section class="products-section">
+          <div class="tabs">
+            <button class="tab active">All Plants</button>
+            <button class="tab">New Arrivals</button>
+            <button class="tab">Sale</button>
+          </div>
+          <div class="filters">
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search products..."
+            />
+            <label for="sortSelect">Sort by:</label>
+            <select id="sortSelect">
+              <option value="default">Default sorting</option>
+              <option value="price-asc">Price ↑</option>
+              <option value="price-desc">Price ↓</option>
+            </select>
+          </div>
+          <div id="productsGrid" class="products-grid"></div>
+        </section>
+      </div>
+    </main>
+    <section class="blog-section">
+      <div class="blog-section__inner container">
+        <h2 class="blog-section__title">Our Blog Posts</h2>
+        <p class="blog-section__subtitle">
+          We are an online plant shop offering a wide range of cheap and trendy
+          plants.
+        </p>
+        <div class="blog-cards">
+          <article class="blog-card">
+            <img
+              src="./assets/png/01.png"
+              alt="Cactus & Succulent"
+              class="blog-card__img"
+            />
+            <p class="blog-card__meta">September 12 | Read in 6 minutes</p>
+            <h3 class="blog-card__title">Cactus & Succulent Care Tips</h3>
+            <p class="blog-card__desc">
+              Cacti are succulents are easy care plants for any home or patio.
+            </p>
+            <a href="#" class="blog-card__link">Read More →</a>
+          </article>
+          <article class="blog-card">
+            <img
+              src="./assets/png/bigflower.png"
+              alt="Monstera"
+              class="blog-card__img"
+            />
+            <p class="blog-card__meta">September 13 | Read in 2 minutes</p>
+            <h3 class="blog-card__title">Top 10 Succulents for Your Home</h3>
+            <p class="blog-card__desc">
+              Best in hanging baskets. Prefers medium to high light.
+            </p>
+            <a href="#" class="blog-card__link">Read More →</a>
+          </article>
+          <article class="blog-card">
+            <img
+              src="./assets/png/02.png"
+              alt="Hanging planters"
+              class="blog-card__img"
+            />
+            <p class="blog-card__meta">September 15 | Read in 3 minutes</p>
+            <h3 class="blog-card__title">Cacti & Succulent Care Tips</h3>
+            <p class="blog-card__desc">
+              Cacti and succulents thrive in containers and because most are..
+            </p>
+            <a href="#" class="blog-card__link">Read More →</a>
+          </article>
+          <article class="blog-card">
+            <img
+              src="./assets/png/Super Sale Banner.png"
+              alt="Houseplants"
+              class="blog-card__img"
+            />
+            <p class="blog-card__meta">September 15 | Read in 2 minutes</p>
+            <h3 class="blog-card__title">Best Houseplants Room By Room</h3>
+            <p class="blog-card__desc">
+              The benefits of houseplants are endless. In addition to..
+            </p>
+            <a href="#" class="blog-card__link">Read More →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-newsletter">
+      <div class="services-newsletter__inner container">
+        <div class="service-cards">
+          <div class="service-card">
+            <div class="service-card__icon service-card__icon--cactus">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path
+                  d="M24 8c-2 4-6 8-10 10-2 1-4 4-2 6 2 2 5 1 7 0 4-2 8-6 12-10"
+                  stroke="#46A358"
+                  stroke-width="2"
+                />
+                <ellipse
+                  cx="24"
+                  cy="18"
+                  rx="6"
+                  ry="10"
+                  stroke="#46A358"
+                  stroke-width="2"
+                />
+                <rect
+                  x="22"
+                  y="26"
+                  width="4"
+                  height="12"
+                  rx="2"
+                  stroke="#46A358"
+                  stroke-width="2"
+                />
+              </svg>
+            </div>
+            <h3 class="service-card__title">Garden Care</h3>
+            <p class="service-card__desc">
+              We are an online plant shop offering a wide range of cheap and
+              trendy plants.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-card__icon service-card__icon--plant">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path
+                  d="M24 4v8M24 12c-6 0-10 4-10 10 0 4 2 6 4 8"
+                  stroke="#46A358"
+                  stroke-width="2"
+                />
+                <path
+                d="M24 12c6 0 10 4 10 10 0 4-2 6-4 8"
+                  stroke="#46A358"
+                  stroke-width="2"/>
+                <path d="M20 28h8v16h-8z" fill="#46A358" opacity="0.3" />
+                <circle
+                  cx="24"
+                  cy="20"
+                  r="6"
+                  stroke="#46A358"
+                  stroke-width="2"
+                />
+              </svg>
+            </div>
+            <h3 class="service-card__title">Plant Renovation</h3>
+            <p class="service-card__desc">
+              We are an online plant shop offering a wide range of cheap and
+              trendy plants.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-card__icon service-card__icon--watering">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path
+                  d="M14 20c0-6 6-12 10-16 4 4 10 10 10 16 0 6-4 10-10 10s-10-4-10-10z"
+                  stroke="#46A358"
+                  stroke-width="2"
+                />
+                <path d="M24 30v14M20 38h8" stroke="#46A358" stroke-width="2" />
+                <ellipse
+                  cx="24"
+                  cy="44"
+                  rx="8"
+                  ry="2"
+                  stroke="#46A358"
+                  stroke-width="2"
+                />
+              </svg>
+            </div>
+            <h3 class="service-card__title">Watering Graden</h3>
+            <p class="service-card__desc">
+              We are an online plant shop offering a wide range of cheap and
+              trendy plants.
+            </p>
+          </div>
+        </div>
+        <div class="newsletter">
+          <h3 class="newsletter__title">Would you like to join newsletters?</h3>
+          <div class="newsletter__form">
+            <input
+              type="email"
+              placeholder="enter your email address..."
+              class="newsletter__input"
+            />
+            <button class="newsletter__btn">Join</button>
+          </div>
+          <p class="newsletter__desc">
+            We usually post offers and challenges in newsletter. We're your
+            online houseplant destination. We offer a wide range of houseplants
+            and accessories shipped directly from our (green)house to yours!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Bar -->
+    <section class="contact-bar">
+      <div class="contact-bar__inner container">
+        <div class="contact-bar__logo">
+          <img src="./assets/svg/Logo.svg" alt="GREENSHOP" />
+        </div>
+        <div class="contact-bar__item">
+          <svg
+            class="contact-bar__icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#46A358"
+            stroke-width="2"
+          >
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>70 West Buckingham Ave. Farmingdale, NY 11735</span>
+        </div>
+        <div class="contact-bar__item">
+          <svg
+            class="contact-bar__icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#46A358"
+            stroke-width="2"
+          >
+            <path
+              d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+            />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+          <span>contact@greenshop.com</span>
+        </div>
+        <div class="contact-bar__item">
+          <svg
+            class="contact-bar__icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#46A358"
+            stroke-width="2"
+          >
+            <path
+              d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"
+            />
+          </svg>
+          <span>+88 01911 717 490</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer__inner container">
+        <div class="footer__col">
+          <h4 class="footer__title">My Account</h4>
+          <ul class="footer__links">
+            <li><a href="#">My Account</a></li>
+            <li><a href="#">Our stores</a></li>
+            <li><a href="#">Contact us</a></li>
+            <li><a href="#">Career</a></li>
+            <li><a href="#">Specials</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__title">Help & Guide</h4>
+          <ul class="footer__links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">How to Buy</a></li>
+            <li><a href="#">Shipping & Delivery</a></li>
+            <li><a href="#">Product Policy</a></li>
+            <li><a href="#">How to Return</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__title">Categories</h4>
+          <ul class="footer__links">
+            <li><a href="#">House Plants</a></li>
+            <li><a href="#">Potter Plants</a></li>
+            <li><a href="#">Seeds</a></li>
+            <li><a href="#">Small Plants</a></li>
+            <li><a href="#">Accessories</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__title">Social Media</h4>
+          <div class="footer__social">
+            <a href="#" class="footer__social-icon" aria-label="Facebook">f</a>
+            <a href="#" class="footer__social-icon" aria-label="Instagram"
+              >📷</a
+            >
+            <a href="#" class="footer__social-icon" aria-label="Twitter">𝕏</a>
+            <a href="#" class="footer__social-icon" aria-label="LinkedIn">in</a>
+            <a href="#" class="footer__social-icon" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__title">We accept</h4>
+          <div class="footer__payments">
+            <span class="payment-logo">PayPal</span>
+            <span class="payment-logo">Mastercard</span>
+            <span class="payment-logo">Visa</span>
+            <span class="payment-logo">Amex</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="./index.js"></script>
+</body>
+</html>

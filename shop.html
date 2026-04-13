@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop - GREENSHOP</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="shop.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a href="./index.html" class="header__logo">
+        <img src="./assets/svg/Logo.svg" alt="GREENSHOP" />
+      </a>
+      <nav class="header__nav">
+        <a href="./index.html">Home</a>
+        <a href="./shop.html" class="active">Shop</a>
+        <a href="#">Plant Care</a>
+        <a href="./blogs.html">Blogs</a>
+      </nav>
+      <div class="header__actions">
+        <span class="header__icon">
+          <img src="./assets/svg/sourche.svg" alt="Search" />
+        </span>
+        <a href="./cart.html" class="header__icon header__cart cart-link">
+          <img src="./assets/svg/cart.svg" alt="Cart" />
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+        <button class="header__login-btn">📲 Login</button>
+      </div>
+      <dialog class="auth-dialog">
+        <button class="auth-dialog__close-btn">X</button>
+
+        <div class="auth-dialog__tabs">
+          <h2 class="auth-dialog__tab auth-dialog__tab--active">Login</h2>
+          <h2 class="auth-dialog__tab">Register</h2>
+        </div>
+
+        <!-- Login section -->
+        <div class="auth-dialog__section auth-dialog__section--login">
+          <p class="auth-dialog__text">
+            Enter your username and password to login.
+          </p>
+          <input
+            class="auth-dialog__input"
+            type="email"
+            placeholder="Email"
+          />
+          <input
+            class="auth-dialog__input"
+            type="password"
+            placeholder="Password"
+          />
+          <h4 class="auth-dialog__forgot">Forgot Password?</h4>
+          <button class="auth-dialog__btn auth-dialog__btn--submit">
+            Login
+          </button>
+
+          <h6 class="auth-dialog__divider">Or login with</h6>
+          <button class="auth-dialog__btn auth-dialog__btn--social">
+            <span class="auth-dialog__icon auth-dialog__icon--google">G</span>
+            Google
+          </button>
+          <button class="auth-dialog__btn auth-dialog__btn--social">
+            <span class="auth-dialog__icon auth-dialog__icon--facebook"
+              >F</span
+            >
+            Facebook
+          </button>
+        </div>
+
+        <!-- Register section -->
+        <div class="auth-dialog__section auth-dialog__section--register">
+          <p class="auth-dialog__text">
+            Enter your email and password to register.
+          </p>
+          <input
+            class="auth-dialog__input"
+            type="text"
+            placeholder="Username"
+            name="username"
+          />
+          <input
+            class="auth-dialog__input"
+            type="email"
+            placeholder="Email"
+          />
+          <input
+            class="auth-dialog__input"
+            type="password"
+            placeholder="Password"
+          />
+          <input
+            class="auth-dialog__input"
+            type="password"
+            placeholder="Confirm Password"
+          />
+          <button class="auth-dialog__btn auth-dialog__btn--submit">
+            Register
+          </button>
+
+          <h6 class="auth-dialog__divider">Or register with</h6>
+          <button class="auth-dialog__btn auth-dialog__btn--social">
+            <span class="auth-dialog__icon auth-dialog__icon--google">G</span>
+            Google
+          </button>
+          <button class="auth-dialog__btn auth-dialog__btn--social">
+            <span class="auth-dialog__icon auth-dialog__icon--facebook"
+              >F</span
+            >
+            Facebook
+          </button>
+        </div>
+      </dialog>
+    </header>
+
+    <main class="product-page container">
+      <div class="product-main">
+        <div class="product-images">
+          <div class="product-main-img">
+            <img src="./assets/png/product-20-320x320 1.png" alt="Barberton Daisy" id="mainImg" />
+          
+          </div>
+          <div class="product-thumbs">
+            <img src="./assets/png/product-20-320x320 1.png" alt="Thumb 1" class="thumb active" />
+            <img src="./assets/png/product-20-320x320 1.png" alt="Thumb 2" class="thumb" />
+            <img src="./assets/png/product-20-320x320 1.png" alt="Thumb 3" class="thumb" />
+            <img src="./assets/png/product-20-320x320 1.png" alt="Thumb 4" class="thumb" />
+          </div>
+        </div>
+
+        <div class="product-info">
+          <h1 class="product-title">Barberton Daisy</h1>
+          <p class="product-price">$119.00</p>
+          <div class="product-rating">
+            <span class="stars">★★★★★</span>
+            <span class="review-count">19 Customer Review</span>
+          </div>
+          <p class="product-desc">
+            The ceramic cylinder planters come with a wooden stand to help elevate your plants off the ground. The ceramic cylinder planters come with a wooden stand to help elevate your plants off the ground.
+          </p>
+          <div class="product-size">
+            <label>Size:</label>
+            <div class="size-btns">
+              <button class="size-btn active">S</button>
+              <button class="size-btn">M</button>
+              <button class="size-btn">L</button>
+              <button class="size-btn">XL</button>
+            </div>
+          </div>
+          <div class="product-qty-row">
+            <div class="qty-control">
+              <button class="qty-btn minus">−</button>
+              <span class="qty-value">1</span>
+              <button class="qty-btn plus">+</button>
+            </div>
+            <button class="btn-buy">BUY NOW</button>
+            <button class="btn-add">ADD TO CART</button>
+            <button class="btn-heart "> <img src="./assets/svg/heart 1.svg" alt=""></button>
+          </div>
+          <div class="product-meta">
+            <p>SKU: 1995751877966</p>
+            <p>Categories: Potter Plants</p>
+            <p>Tags: Home, Garden, Plants</p>
+          </div>
+          <div class="product-share">
+            <span>Share this products:</span>
+            <span class="share-icons">f 𝕏 in ✉</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-tabs">
+        <button class="tab-btn active">Product Description</button>
+        <button class="tab-btn">Reviews (19)</button>
+      </div>
+      <div class="product-tab-content">
+        <p>
+          The ceramic cylinder planters come with a wooden stand to help elevate your plants off the ground. The ceramic cylinder planters come with a wooden stand to help elevate your plants off the ground. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam fringilla augue nec est tristique auctor. Donec non est at libero vulputate rutrum. Morbi ornare lectus quis justo gravida semper. Nulla tellus mi, vulputate adipiscing cursus eu, suscipit id nulla.
+<br>
+<br>
+          Pellentesque aliquet, sem eget laoreet ultrices, ipsum metus feugiat sem, quis fermentum turpis eros eget velit. Donec ac tempus ante. Fusce ultricies massa massa. Fusce aliquam, purus eget sagittis vulputate, sapien libero hendrerit est, sed commodo augue nisi non neque. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tempor, lorem et placerat vestibulum, metus nisi posuere nisl, in accumsan elit odio quis mi. Cras neque metus, consequat et blandit et, luctus a nunc. Etiam gravida vehicula tellus, in imperdiet ligula euismod eget. The ceramic cylinder planters come with a wooden stand to help elevate your plants off the ground.         </p>
+        <p><strong>Living Room:</strong> Perfect for adding greenery to your living space.</p>
+        <p><strong>Dining Room:</strong> Brings natural beauty to your dining area.</p>
+        <p><strong>Office:</strong> Creates a calming atmosphere for productivity.</p>
+      </div>
+    </main>
+
+    <section class="related-section shop-related">
+      <div class="container">
+        <h2 class="related-title">Releted Products</h2>
+        <div class="related-products">
+          <div class="related-card">
+            <img src="./assets/png/image 7.png" alt="Beach Spider Lily" />
+            <p class="related-name">Beach Spider Lily</p>
+            <p class="related-price">$129.00</p>
+          </div>
+          <div class="related-card">
+            <img src="./assets/png/product-20-320x320 2.png" alt="Blushing Bromeliad" />
+            <p class="related-name">Blushing Bromeliad</p>
+            <p class="related-price">$139.00</p>
+          </div>
+          <div class="related-card">
+            <img src="./assets/png/image 1.png" alt="Aluminum Plant" />
+            <p class="related-name">Aluminum Plant</p>
+            <p class="related-price">$179.00</p>
+          </div>
+          <div class="related-card">
+            <img src="./assets/png/image 8.png" alt="Bird's Nest Fern" />
+            <p class="related-name">Bird's Nest Fern</p>
+            <p class="related-price">$99.00</p>
+          </div>
+          <div class="related-card">
+            <img src="./assets/png/image 9.png" alt="Chinese Evergreen" />
+            <p class="related-name">Chinese Evergreen</p>
+            <p class="related-price">$39.00</p>
+          </div>
+        </div>
+        <div class="related-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-newsletter">
+      <div class="services-newsletter__inner container">
+        <div class="service-cards">
+          <div class="service-card">
+            <div class="service-card__icon">
+              <svg viewBox="0 0 48 48" fill="none"><path d="M24 8c-2 4-6 8-10 10-2 1-4 4-2 6 2 2 5 1 7 0 4-2 8-6 12-10" stroke="#46A358" stroke-width="2"/><ellipse cx="24" cy="18" rx="6" ry="10" stroke="#46A358" stroke-width="2"/><rect x="22" y="26" width="4" height="12" rx="2" stroke="#46A358" stroke-width="2"/></svg>
+            </div>
+            <h3 class="service-card__title">Garden Care</h3>
+            <p class="service-card__desc">We are an online plant shop offering a wide range of cheap and trendy plants.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-card__icon">
+              <svg viewBox="0 0 48 48" fill="none"><path d="M24 4v8M24 12c-6 0-10 4-10 10 0 4 2 6 4 8" stroke="#46A358" stroke-width="2"/><path d="M24 12c6 0 10 4 10 10 0 4-2 6-4 8" stroke="#46A358" stroke-width="2"/><path d="M20 28h8v16h-8z" fill="#46A358" opacity="0.3"/><circle cx="24" cy="20" r="6" stroke="#46A358" stroke-width="2"/></svg>
+            </div>
+            <h3 class="service-card__title">Plant Renovation</h3>
+            <p class="service-card__desc">We are an online plant shop offering a wide range of cheap and trendy plants.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-card__icon">
+              <svg viewBox="0 0 48 48" fill="none"><path d="M14 20c0-6 6-12 10-16 4 4 10 10 10 16 0 6-4 10-10 10s-10-4-10-10z" stroke="#46A358" stroke-width="2"/><path d="M24 30v14M20 38h8" stroke="#46A358" stroke-width="2"/><ellipse cx="24" cy="44" rx="8" ry="2" stroke="#46A358" stroke-width="2"/></svg>
+            </div>
+            <h3 class="service-card__title">Watering Graden</h3>
+            <p class="service-card__desc">We are an online plant shop offering a wide range of cheap and trendy plants.</p>
+          </div>
+        </div>
+        <div class="newsletter">
+          <h3 class="newsletter__title">Would you like to join newsletters?</h3>
+          <div class="newsletter__form">
+            <input type="email" placeholder="enter your email address..." class="newsletter__input" />
+            <button class="newsletter__btn">Join</button>
+          </div>
+          <p class="newsletter__desc">We usually post offers and challenges in newsletter. We're your online houseplant destination.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-bar">
+      <div class="contact-bar__inner container">
+        <div class="contact-bar__logo"><img src="./assets/svg/Logo.svg" alt="GREENSHOP" /></div>
+        <div class="contact-bar__item">
+          <svg class="contact-bar__icon" viewBox="0 0 24 24" fill="none" stroke="#46A358" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>70 West Buckingham Ave. Farmingdale, NY 11735</span>
+        </div>
+        <div class="contact-bar__item">
+          <svg class="contact-bar__icon" viewBox="0 0 24 24" fill="none" stroke="#46A358" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>contact@greenshop.com</span>
+        </div>
+        <div class="contact-bar__item">
+          <svg class="contact-bar__icon" viewBox="0 0 24 24" fill="none" stroke="#46A358" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          <span>+88 01911 717 490</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer__inner container">
+        <div class="footer__col">
+          <h4 class="footer__title">My Account</h4>
+          <ul class="footer__links">
+            <li><a href="#">My Account</a></li>
+            <li><a href="#">Our stores</a></li>
+            <li><a href="#">Contact us</a></li>
+            <li><a href="#">Career</a></li>
+            <li><a href="#">Specials</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__title">Help & Guide</h4>
+          <ul class="footer__links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">How to Buy</a></li>
+            <li><a href="#">Shipping & Delivery</a></li>
+            <li><a href="#">Product Policy</a></li>
+            <li><a href="#">How to Return</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__title">Categories</h4>
+          <ul class="footer__links">
+            <li><a href="#">House Plants</a></li>
+            <li><a href="#">Potter Plants</a></li>
+            <li><a href="#">Seeds</a></li>
+            <li><a href="#">Small Plants</a></li>
+            <li><a href="#">Accessories</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__title">Social Media</h4>
+          <div class="footer__social">
+            <a href="#" class="footer__social-icon" aria-label="Facebook">f</a>
+            <a href="#" class="footer__social-icon" aria-label="Instagram">📷</a>
+            <a href="#" class="footer__social-icon" aria-label="Twitter">𝕏</a>
+            <a href="#" class="footer__social-icon" aria-label="LinkedIn">in</a>
+            <a href="#" class="footer__social-icon" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__title">We accept</h4>
+          <div class="footer__payments">
+            <span class="payment-logo">PayPal</span>
+            <span class="payment-logo">Mastercard</span>
+            <span class="payment-logo">Visa</span>
+            <span class="payment-logo">Amex</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="shop.js"></script>
+  </body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout - GREENSHOP</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="checkout.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__logo">
+        <img src="./assets/svg/Logo.svg" alt="Logo" />
+      </div>
+      <nav class="header__nav">
+        <a href="./index.html">Home</a>
+        <a href="./shop.html">Shop</a>
+        <a href="#">Plant Care</a>
+        <a href="./blogs.html">Blogs</a>
+      </nav>
+      <div class="header__actions">
+        <span class="header__icon">
+          <img src="./assets/svg/sourche.svg" alt="Search" />
+        </span>
+        <a href="./cart.html" class="header__icon header__cart cart-link">
+          <img src="./assets/svg/cart.svg" alt="Cart" />
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+        <button class="header__login-btn">📲 Login</button>
+        
+      </div>
+    </header>
+
+    <div class="breadcrumb">
+      <div class="container">
+        <a href="index.html">Home</a> / <a href="shop.html">Shop</a> / Checkout
+      </div>
+    </div>
+
+    <main class="checkout-page container">
+      <section class="billing-section">
+        <h2 class="section-title">Billing Address</h2>
+        <form id="billingForm" class="billing-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name *</label>
+              <input type="text" id="firstName" name="firstName" required />
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name *</label>
+              <input type="text" id="lastName" name="lastName" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="country">Country / Region *</label>
+            <select id="country" name="country" required>
+              <option value="">Select a country</option>
+              <option value="US">United States</option>
+              <option value="UK">United Kingdom</option>
+              <option value="CA">Canada</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="townCity">Town / City *</label>
+            <input type="text" id="townCity" name="townCity" required />
+          </div>
+
+          <div class="form-group">
+            <label for="streetAddress">Street Address *</label>
+            <input
+              type="text"
+              id="streetAddress"
+              name="streetAddress"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="apartment"
+              >Apartment, suite, unit etc. (optional)</label
+            >
+            <input type="text" id="apartment" name="apartment" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="state">State *</label>
+              <input type="text" id="state" name="state" required />
+            </div>
+            <div class="form-group">
+              <label for="zip">Zip Code *</label>
+              <input type="text" id="zip" name="zip" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email address *</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" required />
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="shipToDifferent" />
+              <span class="checkmark"></span>
+              Ship to a different address?
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label for="orderNotes">Order notes (optional)</label>
+            <textarea
+              id="orderNotes"
+              name="orderNotes"
+              rows="4"
+              placeholder="Notes about your order, e.g. special notes for delivery."
+            ></textarea>
+          </div>
+        </form>
+      </section>
+
+      <aside class="order-summary">
+        <h2 class="section-title">Your Order</h2>
+
+        <div class="order-products">
+          <div id="orderItemsList">
+          </div>
+        </div>
+
+        <div class="order-coupon">
+          <a href="#" id="couponToggle">Have a coupon code? Click here</a>
+          <div class="coupon-form" id="couponForm" style="display: none">
+            <input
+              type="text"
+              id="checkoutCouponCode"
+              placeholder="Coupon code"
+            />
+            <button onclick="applyCheckoutCoupon()">Apply</button>
+          </div>
+        </div>
+
+        <div class="order-totals">
+          <div class="total-row">
+            <span>Subtotal:</span>
+            <span id="orderSubtotal">$0.00</span>
+          </div>
+          <div class="total-row">
+            <span>Coupon Discount:</span>
+            <span id="orderDiscount">-$0.00</span>
+          </div>
+          <div class="total-row">
+            <span>Shipping:</span>
+            <span id="orderShipping"
+              >$16.00 <a href="#">View shipping charge</a></span
+            >
+          </div>
+          <div class="total-row total-final">
+            <span>Total:</span>
+            <span id="orderTotal">$0.00</span>
+          </div>
+        </div>
+
+        <div class="payment-method">
+          <h3>Payment Method</h3>
+          <div class="payment-options">
+            <label class="payment-option">
+              <input type="radio" name="payment" value="paypal" checked />
+              <div class="payment-card">
+                <div class="payment-icons">
+                  <span>PayPal</span>
+                  <span>Mastercard</span>
+                  <span>Visa</span>
+                  <span>Amex</span>
+                </div>
+              </div>
+            </label>
+
+            <label class="payment-option">
+              <input type="radio" name="payment" value="bank" />
+              <div class="payment-card">
+                <span>Direct bank transfer</span>
+              </div>
+            </label>
+
+            <label class="payment-option">
+              <input type="radio" name="payment" value="cod" />
+              <div class="payment-card">
+                <span>Cash on delivery</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <button class="place-order-btn" onclick="placeOrder()">
+          Place Order
+        </button>
+      </aside>
+    </main>
+
+    <!-- Thank You Modal -->
+    <dialog id="checkoutModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="success-icon">
+            <img src="./assets/svg/thank you.svg" alt="" />
+          </div>
+          <button
+            class="close-btn"
+            onclick="document.getElementById('checkoutModal').close()"
+          >
+            X
+          </button>
+          <h2>Thank You</h2>
+          <p>Your order has been received</p>
+        </div>
+
+        <div class="order-details">
+          <div class="detail-row">
+            <span>Order Number:</span>
+            <span id="orderNumber">#12345</span>
+          </div>
+          <div class="detail-row">
+            <span>Date:</span>
+            <span id="orderDate"></span>
+          </div>
+          <div class="detail-row">
+            <span>Total:</span>
+            <span id="orderTotalFinal">$0.00</span>
+          </div>
+          <div class="detail-row">
+            <span>Payment Method:</span>
+            <span id="paymentMethodDisplay">Cash on delivery</span>
+          </div>
+        </div>
+
+        <div class="modal-products">
+          <h3>Order Items</h3>
+          <div id="modalOrderItems">
+          </div>
+          <div class="modal-totals">
+            <div class="total-row">
+              <span>Shipping:</span>
+              <span>$16.00</span>
+            </div>
+            <div class="total-row total-final">
+              <span>Total:</span>
+              <span id="modalTotal">$0.00</span>
+            </div>
+          </div>
+        </div>
+        <div
+          style="
+            font-family: Cera Pro;font-weight: 400;font-size: 14px; line-height: 22px; letter-spacing: 0%; text-align: center;color: #727272;">
+          <p>
+            Your order is currently being processed. You will receive an order <br>
+        confirmation email shortly with the expected delivery date for your items.
+          </p>
+        </div>
+        <div class="modal-actions">
+          <button class="track-order-btn" onclick="trackOrder()">
+            Track your order
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Footer -->
+    <section class="contact-bar">
+      <div class="contact-bar__inner container">
+        <div class="contact-bar__logo">
+          <img src="./assets/svg/Logo.svg" alt="GREENSHOP" />
+        </div>
+        <div class="contact-bar__item">
+          <svg
+            class="contact-bar__icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#46A358"
+            stroke-width="2"
+          >
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>70 West Buckingham Ave. Farmingdale, NY 11735</span>
+        </div>
+        <div class="contact-bar__item">
+          <svg
+            class="contact-bar__icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#46A358"
+            stroke-width="2"
+          >
+            <path
+              d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+            />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+          <span>contact@greenshop.com</span>
+        </div>
+        <div class="contact-bar__item">
+          <svg
+            class="contact-bar__icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#46A358"
+            stroke-width="2"
+          >
+            <path
+              d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"
+            />
+          </svg>
+          <span>+88 01911 717 490</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer__inner container">
+        <div class="footer__col">
+          <h4 class="footer__title">My Account</h4>
+          <ul class="footer__links">
+            <li><a href="#">My Account</a></li>
+            <li><a href="#">Our stores</a></li>
+            <li><a href="#">Contact us</a></li>
+            <li><a href="#">Career</a></li>
+            <li><a href="#">Specials</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__title">Help & Guide</h4>
+          <ul class="footer__links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">How to Buy</a></li>
+            <li><a href="#">Shipping & Delivery</a></li>
+            <li><a href="#">Product Policy</a></li>
+            <li><a href="#">How to Return</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__title">Categories</h4>
+          <ul class="footer__links">
+            <li><a href="#">House Plants</a></li>
+            <li><a href="#">Potter Plants</a></li>
+            <li><a href="#">Seeds</a></li>
+            <li><a href="#">Small Plants</a></li>
+            <li><a href="#">Accessories</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__title">Social Media</h4>
+          <div class="footer__social">
+            <a href="#" class="footer__social-icon" aria-label="Facebook">f</a>
+            <a href="#" class="footer__social-icon" aria-label="Instagram"
+              >📷</a
+            >
+            <a href="#" class="footer__social-icon" aria-label="Twitter">𝕏</a>
+            <a href="#" class="footer__social-icon" aria-label="LinkedIn">in</a>
+            <a href="#" class="footer__social-icon" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__title">We accept</h4>
+          <div class="footer__payments">
+            <span class="payment-logo">PayPal</span>
+            <span class="payment-logo">Mastercard</span>
+            <span class="payment-logo">Visa</span>
+            <span class="payment-logo">Amex</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="checkout.js"></script>
+  </body>
+</html>

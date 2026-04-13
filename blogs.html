@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Account - GREENSHOP</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="blogs.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a href="./index.html" class="header__logo">
+        <img src="./assets/svg/Logo.svg" alt="GREENSHOP" />
+      </a>
+      <nav class="header__nav">
+        <a href="./index.html">Home</a>
+        <a href="./shop.html">Shop</a>
+        <a href="#">Plant Care</a>
+        <a href="./blogs.html" class="active">Blogs</a>
+      </nav>
+      <div class="header__actions">
+        <span class="header__icon">
+          <img src="./assets/svg/sourche.svg" alt="Search" />
+        </span>
+        <a href="./cart.html" class="header__icon header__cart cart-link">
+          <img src="./assets/svg/cart.svg" alt="Cart" />
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+        <button class="header__login-btn">📲 Login</button>
+         <dialog class="auth-dialog">
+          <button class="auth-dialog__close-btn">X</button>
+
+          <div class="auth-dialog__tabs">
+            <h2 class="auth-dialog__tab auth-dialog__tab--active">Login</h2>
+            <h2 class="auth-dialog__tab">Register</h2>
+          </div>
+
+          <!-- Login section -->
+          <div class="auth-dialog__section auth-dialog__section--login">
+            <p class="auth-dialog__text">
+              Enter your username and password to login.
+            </p>
+            <input
+              class="auth-dialog__input"
+              type="email"
+              placeholder="Email"
+            />
+            <input
+              class="auth-dialog__input"
+              type="password"
+              placeholder="Password"
+            />
+            <h4 class="auth-dialog__forgot">Forgot Password?</h4>
+            <button class="auth-dialog__btn auth-dialog__btn--submit">
+              Login
+            </button>
+
+            <h6 class="auth-dialog__divider">Or login with</h6>
+            <button class="auth-dialog__btn auth-dialog__btn--social">
+              <span class="auth-dialog__icon auth-dialog__icon--google">G</span>
+              Google
+            </button>
+            <button class="auth-dialog__btn auth-dialog__btn--social">
+              <span class="auth-dialog__icon auth-dialog__icon--facebook"
+                >F</span
+              >
+              Facebook
+            </button>
+          </div>
+
+          <!-- Register section -->
+          <div class="auth-dialog__section auth-dialog__section--register">
+            <p class="auth-dialog__text">
+              Enter your email and password to register.
+            </p>
+            <input
+              class="auth-dialog__input"
+              type="text"
+              placeholder="Username"
+              name="username"
+            />
+            <input
+              class="auth-dialog__input"
+              type="email"
+              placeholder="Email"
+            />
+            <input
+              class="auth-dialog__input"
+              type="password"
+              placeholder="Password"
+            />
+            <input
+              class="auth-dialog__input"
+              type="password"
+              placeholder="Confirm Password"
+            />
+            <button class="auth-dialog__btn auth-dialog__btn--submit">
+              Register
+            </button>
+
+            <h6 class="auth-dialog__divider">Or register with</h6>
+            <button class="auth-dialog__btn auth-dialog__btn--social">
+              <span class="auth-dialog__icon auth-dialog__icon--google">G</span>
+              Google
+            </button>
+            <button class="auth-dialog__btn auth-dialog__btn--social">
+              <span class="auth-dialog__icon auth-dialog__icon--facebook"
+                >F</span
+              >
+              Facebook
+            </button>
+          </div>
+        </dialog>
+      </div>
+    </header>
+
+    <main class="account-page container">
+      <aside class="account-nav">
+        <h2 class="account-nav__title">My Account</h2>
+        <nav class="account-nav__list">
+          <a href="#" class="account-nav__item active">
+            <span class="account-nav__icon">👤</span>
+            Account Details
+          </a>
+          <a href="#" class="account-nav__item">
+            <span class="account-nav__icon">📍</span>
+            Address
+          </a>
+          <a href="#" class="account-nav__item">
+            <span class="account-nav__icon">🛒</span>
+            Orders
+          </a>
+          <a href="#" class="account-nav__item">
+            <span class="account-nav__icon">♥</span>
+            Wishlist
+          </a>
+          <a href="#" class="account-nav__item">
+            <span class="account-nav__icon">📄</span>
+            Reports
+          </a>
+          <a href="#" class="account-nav__item">
+            <span class="account-nav__icon">↓</span>
+            Downloads
+          </a>
+          <a href="#" class="account-nav__item">
+            <span class="account-nav__icon">?</span>
+            Support
+          </a>
+          <a href="#" class="account-nav__item account-nav__item--logout">
+            <span class="account-nav__icon">🚪</span>
+            Logout
+          </a>
+        </nav>
+      </aside>
+
+      <section class="account-content">
+        <div class="account-block">
+          <h3 class="account-block__title">Personal Information</h3>
+          <div class="account-form">
+            <div class="form-row">
+              <label>First Name *</label>
+              <input type="text" placeholder="" />
+            </div>
+            <div class="form-row">
+              <label>Last Name *</label>
+              <input type="text" placeholder="" />
+            </div>
+            <div class="form-row">
+              <label>Email address *</label>
+              <input type="email" placeholder="" />
+            </div>
+            <div class="form-row">
+              <label>Phone Number *</label>
+              <div class="phone-row">
+                <select class="phone-code">
+                  <option>+966</option>
+                  <option>+1</option>
+                  <option>+7</option>
+                  <option>+380</option>
+                </select>
+                <input type="tel" placeholder="" />
+              </div>
+            </div>
+            <div class="form-row">
+              <label>Username *</label>
+              <input type="text" placeholder="" />
+            </div>
+            <div class="form-row photo-row">
+              <div class="photo-placeholder"><img src="./assets/svg/Group 32.svg" alt=""></div>
+              <div class="photo-actions">
+                <button class="btn-change">Change</button>
+                <a href="#" class="link-remove">Remove</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Password change -->
+        <div class="account-block">
+          <h3 class="account-block__title">Password change</h3>
+          <div class="account-form">
+            <div class="form-row">
+              <label>Current password</label>
+              <input type="password" placeholder="" class="password-input" />
+            </div>
+            <div class="form-row">
+              <label>New password</label>
+              <input type="password" placeholder="" class="password-input" />
+            </div>
+            <div class="form-row">
+              <label>Confirm new password</label>
+              <input type="password" placeholder="" class="password-input" />
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-save">Save Change</button>
+      </section>
+    </main>
+
+    <script src="blogs.js"></script>
+  </body>
+</html>
